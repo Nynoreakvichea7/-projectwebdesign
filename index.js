@@ -1,13 +1,3 @@
-const ITEMS = [
-    { emoji: '🔌', name: 'Black USB-C Charger', category: 'charger', type: 'Found', location: 'Library, 3nd Floor', date: 'Dec 18' },
-    { emoji: '🪪', name: 'Student ID Card', category: 'idcard', type: 'Lost', location: 'carteen', date: 'Dec 19' },
-    { emoji: '🥤', name: 'Blue Water Bottle', category: 'waterbottle', type: 'Found', location: 'innovation hall', date: 'Dec 17' },
-    { emoji: '🎧', name: 'White AirPods', category: 'headphone', type: 'Lost', location: 'Room A204', date: 'Dec 19' },
-    { emoji: '📦', name: 'Grey Laptop Sleeve', category: 'other', type: 'Found', location: 'A008', date: 'Dec 16' },
-    { emoji: '🔌', name: 'MacBook Charger', category: 'charger', type: 'Lost', location: 'F308', date: 'Dec 20' },
-    { emoji: '🥤', name: 'Clear Water Bottle', category: 'waterbottle', type: 'Found', location: 'Bathroom', date: 'Dec 15' },
-];
-
 const grid = document.getElementById('items-grid');
 const emptyState = document.getElementById('empty-state');
 const searchInput = document.getElementById('search-input');

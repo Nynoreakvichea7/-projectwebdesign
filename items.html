@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="items.css">
 </head>
 <body>
     <div class="header">
@@ -27,9 +28,137 @@
             </button>
             <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">☰</button>
         </div>
+        </div>
     </div>
-</div>
+      <!-- ========================================
+       MAIN CONTENT
+       ======================================== -->
+  <main role="main">
+    <!-- Page Hero -->
+    <section class="page-hero" aria-labelledby="browse-title">
+      <div class="container">
+        <h1 class="browse-title">Browse Found Items</h1>
+        <p class="lead">Search and filter through all reported items. Found something that's yours? Contact the finder using the details provided.</p>
+      </div>
+    </section>
+
+    <!-- Search & Filter Bar -->
+    <section class="section container" aria-labelledby="filter-title">
+      <h2 id="filter-title" class="visually-hidden">Search and Filter Items</h2>
+
+      <div class="search-filter">
+        <div class="search-box" role="search">
+          <label for="browse-search">Search items</label>
+          <input
+            type="search"
+            id="browse-search"
+            placeholder="Search by keyword, description, or title…"
+            autocomplete="off"
+            aria-label="Search items"
+          >
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-category">Filter by category</label>
+          <select id="filter-category" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option value="charger">🔌 Chargers</option>
+            <option value="waterbottle">🍼 Water Bottles</option>
+            <option value="idcard">🪪 ID Cards</option>
+            <option value="jacket">🧥 Jackets</option>
+            <option value="headphone">🎧 Headphones</option>
+            <option value="other">📦 Other</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-location">Filter by location</label>
+          <select id="filter-location" aria-label="Filter by location found">
+            <option value="">All Locations</option>
+            <option value="library">📚 Library</option>
+            <option value="gym">🏋️ Gym / Sports Center</option>
+            <option value="cafeteria">🍽️ Cafeteria</option>
+            <option value="lecture-hall">🎓 Lecture Hall</option>
+            <option value="dorm">🏠 Dormitory</option>
+            <option value="other">📍 Other Location</option>
+          </select>
+        </div>
+
+        <button id="clear-filters" class="btn btn-outline" type="button">Clear Filters</button>
+      </div>
+
+      <!-- Results Count -->
+      <p id="results-count" style="text-align: center; color: var(--text-muted); margin-bottom: var(--spacing-md);" aria-live="polite"></p>
+
+      <!-- No Results Message -->
+      <div id="no-results" style="display: none; text-align: center; padding: var(--spacing-2xl); color: var(--text-muted);">
+        <p style="font-size: 1.25rem; margin-bottom: var(--spacing-sm);">No items match your filters.</p>
+        <p>Try broadening your search or <a href="report.html">report a new item</a>.</p>
+      </div>
+    </section>
+
+    <!-- Items Grid -->
+    <section class="section container" aria-labelledby="items-title">
+      <h2 id="items-title" class="visually-hidden">Found Items</h2>
+      <div class="items-grid" id="items-grid" role="list" aria-label="List of found items"></div>
+    </section>
+
+    <!-- CTA to Report -->
+    <section class="section container" style="text-align: center; background: var(--primary-bg); border-radius: var(--radius-lg);">
+      <h2 class="section-title">Didn't find what you're looking for?</h2>
+      <p style="max-width: 60ch; margin: 0 auto var(--spacing-lg); color: var(--text-muted);">
+        If your item isn't listed, it might not have been reported yet. Check back later, or if you found something, help the community by reporting it.
+      </p>
+      <a href="report.html" class="btn btn-primary">Report a Found Item</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-about">
+            <a href="index.html" class="footer-brand">
+                <span class="footer-logo" aria-hidden="true">🔍</span>
+                <span>Campus Lost &amp; Found</span>
+            </a>
+            <p class="footer-desc">A student-built platform to help our campus community reunite with their lost belongings. Simple, searchable, and free.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="items.html">Browse All Items</a></li>
+                <li><a href="report.html">Report Found Item</a></li>
+                <li><a href="how-it-works.html">How It Works</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+                <li><a href="items.html?category=charger">🔌 Chargers</a></li>
+                <li><a href="items.html?category=waterbottle">🧴 Water Bottles</a></li>
+                <li><a href="items.html?category=idcard">🪪 ID Cards</a></li>
+                <li><a href="items.html?category=other">🧥 Jackets</a></li>
+                <li><a href="items.html?category=other">📦 Other</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Connect</h4>
+            <ul>
+                <li><a href="mailto:lostfound@campus.edu">lostfound@campus.edu</a></li>
+                <li>Main Office: (+855) 123-4567</li>
+                <li><strong>Student Union Building, Room 204</strong></li>
+                <li><strong>Mon–Fri: 8am–6pm</strong></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>Built by students, for students. | Icons from Unicode. | Fonts: Poppins &amp; Inter via Google Fonts.</p>
+        <p>© 2026 Campus Lost &amp; Found. All rights reserved.</p>
+    </div>
+</footer>
 <script src="theme.js"></script>
 <script src="nav.js"></script>
+<script src="data.js"></script>
+<script src="items.js"></script>
 </body>
 </html>
