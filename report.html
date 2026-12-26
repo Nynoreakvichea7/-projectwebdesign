@@ -3,33 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Report a lost or found item on Campus Lost & Found.">
+    <title>Report an Item | Campus Lost & Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
     <div class="header">
         <div class="container">
-        <div class="logo">
-            <h1>Campus Lost & Found🔍</h1>
-        </div>
-        <nav id="main-nav">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="items.html">Items</a></li>
-                <li class="active"><a href="report.html">Report Items</a></li>
-                <li><a href="how-it-works.html">How It Works</a></li>
-                <li><a href="about.html">About</a></li>
-            </ul>
-        </nav>
-        <div class="header-actions">
-            <button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
-                <img src="themes.png" alt="">
-            </button>
-            <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">☰</button>
+            <div class="logo">
+                <h1>Campus Lost & Found🔍</h1>
+            </div>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="items.html">Items</a></li>
+                    <li class="active"><a href="report.html">Report Items</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                    <img src="themes.png" alt="">
+                </button>
+                <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">☰</button>
+            </div>
         </div>
     </div>
-</div>
-<script src="theme.js"></script>
-<script src="nav.js"></script>
+
+    <!-- Main Content -->
+    <main class="report-page">
+
+        <section class="report-hero">
+            <h1>Report an Item</h1>
+            <p>Lost something or found something? Fill in the details below so it can be listed and matched with its owner.</p>
+        </section>
+
+        <section class="report-section">
+            <form id="report-form" class="report-form" novalidate>
+                <fieldset class="form-field report-type">
+                    <legend>What are you reporting?</legend>
+                    <label class="radio-option">
+                        <input type="radio" name="type" value="Lost" required>
+                        <span>I lost an item</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="type" value="Found" required>
+                        <span>I found an item</span>
+                    </label>
+                </fieldset>
+
+                <div class="form-field">
+                    <label for="item-reporter">Your name</label>
+                    <input type="text" id="item-reporter" name="reporter" maxlength="80" placeholder="e.g. Sopheak Chan" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="item-name">Item name</label>
+                    <input type="text" id="item-name" name="name" maxlength="80" placeholder="e.g. Black USB-C Charger" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="item-category">Category</label>
+                        <select id="item-category" name="category" required>
+                            <option value="">Select a category</option>
+                            <option value="charger">🔌 Charger</option>
+                            <option value="idcard">🪪 ID Card</option>
+                            <option value="waterbottle">🥤 Water Bottle</option>
+                            <option value="headphone">🎧 Headphone</option>
+                            <option value="other">📦 Other Item</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="item-area">Area</label>
+                        <select id="item-area" name="area" required>
+                            <option value="">Select an area</option>
+                            <option value="library">📚 Library</option>
+                            <option value="gym">🏋️ Gym / Sports Center</option>
+                            <option value="cafeteria">🍽️ Cafeteria</option>
+                            <option value="lecture-hall">🎓 Lecture Hall</option>
+                            <option value="dorm">🏠 Dormitory</option>
+                            <option value="other">📍 Other Location</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="item-location">Specific location</label>
+                    <input type="text" id="item-location" name="location" maxlength="100" placeholder="e.g. Library, 3rd Floor" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="item-date">Date lost or found</label>
+                        <input type="date" id="item-date" name="date" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="item-contact">Contact</label>
+                        <input type="text" id="item-contact" name="contact" maxlength="120" placeholder="Email or phone" required>
+                    </div>
+                </div>
+
+                <p class="form-error" id="report-error" role="alert" hidden></p>
+
+                <button type="submit" class="report">Submit Report</button>
+            </form>
+
+            <div class="report-success" id="report-success" hidden>
+                <h2>Thank you for your report!</h2>
+                <p>Your item has been added to the items list so other students can find it.</p>
+                <a href="items.html" class="report">Browse Items</a>
+                <button type="button" id="report-again" class="report report2">Report Another Item</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-about">
+                <a href="index.html" class="footer-brand">
+                    <span class="footer-logo" aria-hidden="true">🔍</span>
+                    <span>Campus Lost &amp; Found</span>
+                </a>
+                <p class="footer-desc">A student-built platform to help our campus community reunite with their lost belongings. Simple, searchable, and free.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="items.html">Browse All Items</a></li>
+                    <li><a href="report.html">Report Found Item</a></li>
+                    <li><a href="how-it-works.html">How It Works</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="items.html?category=charger">🔌 Chargers</a></li>
+                    <li><a href="items.html?category=waterbottle">🧴 Water Bottles</a></li>
+                    <li><a href="items.html?category=idcard">🪪 ID Cards</a></li>
+                    <li><a href="items.html?category=headphone">🎧 Headphones</a></li>
+                    <li><a href="items.html?category=other">📦 Other</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="mailto:lostfound@campus.edu">lostfound@campus.edu</a></li>
+                    <li>Main Office: (+855) 123-4567</li>
+                    <li><strong>Student Union Building, Room 204</strong></li>
+                    <li><strong>Mon–Fri: 8am–6pm</strong></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Built by students, for students. | Icons from Unicode. | Fonts: Poppins &amp; Inter via Google Fonts.</p>
+            <p>© 2026 Campus Lost &amp; Found. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="theme.js"></script>
+    <script src="nav.js"></script>
+    <script src="data.js"></script>
+    <script src="report.js"></script>
 </body>
 </html>
